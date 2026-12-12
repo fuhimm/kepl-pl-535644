@@ -105,12 +105,12 @@ jobs:
 
       - name: Build and Push Backend Docker Image (Commit SHA Tag)
         run: |
-          IMAGE_BACKEND="ghcr.io/${{ steps.owner.outputs.name }}/uts-pl-535644-backend:${{ github.sha }}"
+          IMAGE_BACKEND="ghcr.io/${{ steps.owner.outputs.name }}/${{ github.event.repository.name }}-backend:${{ github.sha }}"
           docker build -t "$IMAGE_BACKEND" ./backend
           docker push "$IMAGE_BACKEND"
 
       - name: Build and Push Frontend Docker Image (Commit SHA Tag)
         run: |
-          IMAGE_FRONTEND="ghcr.io/${{ steps.owner.outputs.name }}/uts-pl-535644-frontend:${{ github.sha }}"
+          IMAGE_FRONTEND="ghcr.io/${{ steps.owner.outputs.name }}/${{ github.event.repository.name }}-frontend:${{ github.sha }}"
           docker build -t "$IMAGE_FRONTEND" ./frontend
           docker push "$IMAGE_FRONTEND"
