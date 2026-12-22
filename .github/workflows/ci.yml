@@ -25,10 +25,8 @@ jobs:
         working-directory: ./backend
     env:
       APP_ENV: testing
-      APP_KEY: ${{ secrets.APP_KEY }}
       DB_CONNECTION: sqlite
       DB_DATABASE: database/database.sqlite
-      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
 
     steps:
       - name: Checkout Repository
@@ -48,9 +46,7 @@ jobs:
         run: |
           cp .env.example .env
           touch database/database.sqlite
-          if [ -z "$APP_KEY" ]; then
-            php artisan key:generate
-          fi
+          php artisan key:generate
           php artisan migrate --force
 
       - name: Run Laravel Feature & Unit Tests
